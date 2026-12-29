@@ -1,12 +1,12 @@
 # Multimodal RAG Core
 
-**A production-deployed, multilingual document Q&A application.** Multimodal RAG Core combines a Next.js interface with a FastAPI retrieval pipeline so users can ask grounded questions about documents in English or Arabic.
+**A production-deployed, multilingual document Q&A application.** Multimodal RAG Core combines a Next.js interface with a FastAPI retrieval pipeline so users can ask grounded questions about documents in Arabic, English, or German.
 
 It was built around practical engineering concerns: conversation-scoped document isolation, source-aware answers, encrypted user-managed model keys, and production operations with PostgreSQL, Redis, and Docker.
 
 ## At a glance
 
-- **Grounded document Q&A:** retrieves relevant passages and returns source metadata, including filenames and page references.
+- **Multilingual grounded document Q&A:** retrieves relevant passages across Arabic, English, and German documents and returns answers in the user's requested language, with source metadata including filenames and page references.
 - **Multimodal input:** supports PDF, text, Markdown, and common image formats, including image-based questions and optional OCR.
 - **Conversation isolation:** each user's conversations have independent document stores.
 - **Flexible model configuration:** Gemini or OpenRouter, with encrypted per-user API keys and provider/model selection.
@@ -17,6 +17,18 @@ It was built around practical engineering concerns: conversation-scoped document
 The screenshot below captures a query against the deployed PostgreSQL database. At the time it was captured, the `chat_messages` table contained **138 user messages from 43 distinct users who had sent a message**. This demonstrates recorded use of the deployed application; it does not by itself establish user retention, satisfaction, or broader impact.
 
 ![Production PostgreSQL query showing 43 distinct users and 138 user messages](assets/Multi-Model-RAG.png)
+
+## Multilingual RAG Demonstration
+
+The multilingual RAG pipeline was successfully tested with the following scenarios:
+
+- **German → German:** German queries over German documents generated German answers.
+- **English → German Document:** English queries retrieved information from German documents and generated English answers.
+- **German → Arabic:** German queries generated Arabic answers.
+
+Answers include source attribution and page-level citations when the retrieved document content provides page information.
+
+![Multilingual RAG Demo](assets/multilingual-rag-demo.png)
 
 ## Demo
 
